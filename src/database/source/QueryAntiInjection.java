@@ -3,23 +3,8 @@ package database.source;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
 
-public class QueryAntiInjection 
+public class QueryAntiInjection extends Query
 {
-    /*  
-    This Class has the unique task to get the current query allocated and check
-    any sign of SQL injection and return validation
-
-        Example of Injection: 
-        SELECT * FROM users WHERE id = 1 OR '1'='1'
-        SELECT * FROM users WHERE username = 'admin' AND password = '' OR '1'='1'
-        SELECT name, description FROM products WHERE category = '' UNION SELECT username, password FROM users--'
-        SELECT title FROM articles WHERE id = 10; IF (1=1) WAITFOR DELAY '0:0:5'--
-
-    Powered libinjection and JNA
-    https://github.com/client9/libinjection.git
-    https://github.com/java-native-access/jna.git
-    */
-
     // Singleton pattern
     private QueryAntiInjection() {}
     private static QueryAntiInjection injection;
@@ -37,6 +22,7 @@ public class QueryAntiInjection
         int libinjection_sqli(String input, int input_len, byte[] fingerprint);
     }
 
+    // Checks for signs of injection
     public Boolean CheckSQL()
     {
         // libinjection uses an 8-char fingerprint

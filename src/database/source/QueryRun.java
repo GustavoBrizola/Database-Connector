@@ -3,10 +3,10 @@ package database.source;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class QueryRun
+public class QueryRun extends Query
 {  
     // Singleton Pattern
-    private QueryRun() {}
+    private QueryRun(){}
     private static QueryRun run;
     protected static QueryRun GetInstance()
     {

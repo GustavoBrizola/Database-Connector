@@ -4,8 +4,8 @@ public class Database
 {
     // Instances
     public Settings settings = Settings.GetInstance();          // Setting Object   Instantiate single 
-    public Query query = Query.GetInstance();                   // Query Object     Instantiate single
-
+    public Query query = Query.GetInstance();                   // Query Object     Instantiate single}
+    
     // Constructor
     /***
      * Iniciates link to MySQL Database.
